@@ -616,6 +616,6 @@ P.forEach(function(o){var st=o.p.firstElementChild,x0,y0,on=false;
  nav.children[0].onclick=function(){move(o,-innerWidth*.6,true)};nav.children[1].onclick=function(){move(o,innerWidth*.6,true)}});
 addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;var o=active();if(!o)return;e.preventDefault();move(o,(e.key==='ArrowRight'?1:-1)*innerWidth*.6,true)});
 })();</script>
-<style>.swnav{position:absolute;z-index:6;left:50%;bottom:4vh;transform:translateX(-50%);display:flex;gap:10px}.swnav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(11,11,18,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:18px;cursor:pointer;transition:background .2s,border-color .2s}.swnav button:hover{background:#EE1E46;border-color:#EE1E46}</style>
+<style>.swnav{display:none!important;position:absolute;z-index:6;left:50%;bottom:4vh;transform:translateX(-50%);display:flex;gap:10px}.swnav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(11,11,18,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:18px;cursor:pointer;transition:background .2s,border-color .2s}.swnav button:hover{background:#EE1E46;border-color:#EE1E46}</style>
 </body>
 </html>
