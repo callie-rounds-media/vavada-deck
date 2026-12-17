@@ -1,0 +1,11 @@
+/* undo dark-only colours in the newer sections */
+.pc .big b,.wtot b,.who h3,.pc .mo b,.wmo b,.pk{color:var(--text)}
+.pc{background:var(--card);border:1px solid var(--faint)}
+.rec{background:var(--text);color:var(--bg)}
+.line{color:var(--text);opacity:.8}
+.vlead{color:var(--text)}
+.igp{background:#fff;color:#000;border:1px solid rgba(0,0,0,.08)}.ring img{border-color:#fff}.igc{color:#262626}.igi{opacity:.9}
+.way{background:var(--card)}
+.cc{background:var(--card)}
+.runs span{background:var(--card)}
+.wpast{color:var(--text)}

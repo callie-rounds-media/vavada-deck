@@ -1,0 +1,19 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Fraunces:ital,wght@1,400;1,500&display=swap");
+@import url("_light.css");
+@import url("_wide.css");
+:root{--bg:#FAF9F5;--alt:#F0EEE6;--card:#fff;--text:#141413;--mute:#6b6a63;--faint:rgba(20,20,19,.12);--rule:rgba(20,20,19,.035);--clay:#D97757;--taupe:#D97757;--lilac:#D97757;--lilacD:#D97757;--acc:#D97757}
+body{font-family:Sora,Inter,sans-serif;font-weight:300}
+.hf{font-family:Sora,Inter,sans-serif!important;font-weight:600!important;text-transform:uppercase!important;letter-spacing:-.01em!important}
+.pc .big b.hf,.pc .mo b.hf,.stats b.hf{text-transform:none!important}
+.bar.hf,footer.hf,.eyebrow{letter-spacing:.32em!important}
+.eyebrow{color:var(--acc);font-size:11px}
+.it{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--acc)}
+#hero .it{color:#fff}
+.brush{display:none}
+#net{background:#141413}#net .eyebrow{color:var(--acc)}#net h2 .it{color:var(--acc)}
+.pc,.way,.cc{border-radius:14px!important}
+.igp{border-radius:14px}
+.btn,.rec:not(.off){background:var(--text)!important;color:var(--bg)!important;border-radius:999px!important;letter-spacing:.14em!important;font-size:11.5px!important}
+.way .k,.us .verdict,.us .pline{color:var(--acc)}
+.w3-h .wpast em{font-family:Fraunces,serif;font-style:italic;text-transform:none;color:var(--acc)}
+.it.hf{font-family:Fraunces,Georgia,serif!important;font-style:italic;font-weight:400!important;text-transform:none!important;letter-spacing:-.01em!important}

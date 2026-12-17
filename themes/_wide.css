@@ -1,0 +1,21 @@
+/* sizes for wide (non-condensed) fonts */
+.hf{line-height:1.02}
+h1.hf{font-size:clamp(40px,5.4vw,92px)}
+h2.hf{font-size:clamp(30px,3.7vw,60px)}
+h3.hf{font-size:clamp(20px,1.7vw,27px);line-height:1.1}
+#net h2.hf{font-size:clamp(26px,2.7vw,42px)}
+.wpast.hf{font-size:clamp(56px,8.6vw,150px);line-height:.92}
+.w3-h .wpast.hf{font-size:clamp(44px,6.6vw,112px)}
+.wsub.hf{font-size:clamp(20px,2.2vw,36px)}
+.pc .big b.hf,.wtot b.hf{font-size:clamp(44px,4.4vw,70px);line-height:1}
+.pc .mo b.hf,.wmo b.hf{font-size:clamp(20px,1.7vw,26px)}
+.stats b.hf,.win b.hf{font-size:clamp(28px,3vw,46px)}
+.verdict.hf{font-size:clamp(18px,1.8vw,28px)}
+.wf-cap b.hf{font-size:clamp(22px,2.5vw,40px)}
+.wtype.hf{font-size:clamp(60px,10vw,170px)}
+.ph .pcap.hf{font-size:17px}
+.cc b.hf{font-size:15px}.ctop b.hf{font-size:18px}.chip b.hf{font-size:15px}
+.way h3.hf{font-size:clamp(20px,1.8vw,26px)}
+.nd .lb.hf,.nd .fl.hf{font-size:9.5px}.nd .hl.hf{font-size:13px}
+.bar.hf,footer.hf{font-size:11px}
+.nstats b.hf,.shown b.hf{font-size:15px}

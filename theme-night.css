@@ -1,0 +1,24 @@
+/* Whole deck in the hero's look: near-black, white condensed type, lilac underline. Remove this <link> to undo. */
+:root{--bg:#141210;--alt:#1b1916;--text:#f4f1ec;--mute:rgba(244,241,236,.62);--faint:rgba(244,241,236,.14);--rule:rgba(244,241,236,.035);--clay:#c6bac1;--taupe:#c6bac1;--lilacD:#c6bac1}
+html,body{background:var(--bg);color:var(--text)}
+.it{color:#fff}
+.brush path{stroke:var(--lilac)}
+.eyebrow{color:var(--mute);letter-spacing:.2em}
+#net{background:var(--alt)}
+.nfilters button.on{background:#f4f1ec;color:#141210}
+.ncard{background:#f4f1ec;color:#2d2a26}
+.ncard .cmeta,.ncard .cby{color:#787572}
+.cgo{background:#141210;color:#f4f1ec}
+.real .cover{background:var(--bg)}
+.cc{background:var(--alt)}
+.cmp .us{background:var(--alt)}
+.way{background:rgba(244,241,236,.045)}
+.way:hover{box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.scr{border-color:#000;box-shadow:0 40px 80px rgba(0,0,0,.55)}
+.btn{background:#f4f1ec;color:#141210}
+.wtype{color:#f4f1ec}
+.todo{background:rgba(0,0,0,.4)}
+.line{color:rgba(244,241,236,.78)}
+.runs span{background:none;color:var(--text)}
+.scr,.scr .top b,.m.in{color:#1d1b19}
+.scr .top{border-bottom-color:#eee}
