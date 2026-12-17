@@ -376,6 +376,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--faint);padding:28p
 </style>
 <script>addEventListener('DOMContentLoaded',function(){var s=document.querySelector('#close .signoff');if(!s)return;new IntersectionObserver(function(e,o){if(e[0].isIntersecting){s.classList.add('in');o.disconnect()}},{threshold:.4}).observe(s)});</script>
 <style>#start .way.best{position:relative;border-color:#EE1E46!important;box-shadow:0 0 0 1px #EE1E46,0 24px 60px rgba(238,30,70,.18)}#start .bestp{position:absolute;z-index:2;top:14px;right:14px;background:#EE1E46;color:#fff;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:999px}</style>
+<script>if(/[?&]net=v/.test(location.search))document.documentElement.classList.add("netv")</script><style>.netv #net{min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important}.netv #net .webwrap{flex:none!important;height:230vh!important;min-height:0!important}</style>
 <link rel="stylesheet" href="theme-night.css">
 <script>(function(){var m=location.search.match(/[?&]theme=([a-z-]+)/)||[0,'night-red'];if(m[1]==='old')return;var l=document.querySelector('link[href="theme-night.css"]');l.href='themes/'+m[1]+'.css?v=12';document.documentElement.classList.add('th-'+m[1]);
 function tag(r){[].forEach.call((r||document).querySelectorAll('*'),function(e){if(e.classList&&!e.classList.contains('hf')&&/Barlow/.test(getComputedStyle(e).fontFamily))e.classList.add('hf')})}
@@ -590,14 +591,14 @@ document.addEventListener('DOMContentLoaded',function(){tag();new MutationObserv
 <script src="creators.js?v=375m"></script>
 <script src="hero-bg.js?v=4"></script>
 <script src="net-skin.js"></script>
-<script src="network.js?v=15"></script>
+<script src="network.js?v=17"></script>
 <script>
 /* option 1: messages play when the phones come into view */
-var seen=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;seen.unobserve(e.target);
-  var ph=e.target;[].forEach.call(ph.querySelectorAll('[data-t]'),function(el){var t=+el.dataset.t;setTimeout(function(){
+/* start only once the reader has scrolled the phones well into view (never while still in the section above) */
+var seen={unobserve:function(){}};function playPh(ph){[].forEach.call(ph.querySelectorAll('[data-t]'),function(el){var t=+el.dataset.t;setTimeout(function(){
     if(el.classList.contains('typing')){el.classList.add('on');var nx=el.nextElementSibling;setTimeout(function(){el.classList.remove('on')},(nx?+nx.dataset.t:t+800)-t-50)}
-    else el.classList.add('on')},t)})})},{threshold:.45});
-[].forEach.call(document.querySelectorAll('.ph'),function(p){seen.observe(p)});
+    else el.classList.add('on')},t)})}
+(function(){var ps=[].filter.call(document.querySelectorAll('#vs .ph'),function(p){return p.querySelector('[data-t]')});function chk(){ps=ps.filter(function(p){var r=p.getBoundingClientRect();if(r.top<innerHeight*.55&&r.bottom>innerHeight*.35){playPh(p);return false}return true});if(!ps.length)removeEventListener('scroll',chk)}addEventListener('scroll',chk,{passive:true})})();
 
 </script>
 <script>(function(){var sec=document.getElementById('ideas');if(!sec)return;var lb=sec.querySelector('.idlb'),pin=sec.querySelector('.ipin'),tr=sec.querySelector('.itrack'),bt=sec.querySelector('.ibt');

@@ -83,7 +83,7 @@
     .stop();
   for(var t=0;t<700;t++)sim.tick();
   /* stretch sideways so the web fills the wide frame instead of a centred ball */
-  (function(){var xs=nodes.map(function(n){return n.x}),ys=nodes.map(function(n){return n.y}),bw=d3.max(xs)-d3.min(xs),bh=d3.max(ys)-d3.min(ys),f=Math.min(2.2,Math.max(1,(W/H)/(bw/bh)));if(f>1.02)nodes.forEach(function(n){n.x=cx+(n.x-cx)*f;if(n.fx!=null)n.fx=n.x;if(n.ax!=null)n.ax=n.x})})();
+  (function(){var xs=nodes.map(function(n){return n.x}),ys=nodes.map(function(n){return n.y}),bw=d3.max(xs)-d3.min(xs),bh=d3.max(ys)-d3.min(ys),r=(W/H)/(bw/bh),f=Math.min(2.2,Math.max(1,r)),fy=Math.min(3,Math.max(1,1/r));if(f>1.02)nodes.forEach(function(n){n.x=cx+(n.x-cx)*f;if(n.fx!=null)n.fx=n.x;if(n.ax!=null)n.ax=n.x});if(fy>1.02)nodes.forEach(function(n){n.y=cy+(n.y-cy)*fy;if(n.fy!=null)n.fy=n.y;if(n.ay!=null)n.ay=n.y})})();
   nodes.forEach(function(n){if(!n.hub){n.fx=null;n.fy=null}});
   function render(){link.attr('d',function(d){var sx=d.source.x,sy=d.source.y,tx=d.target.x,ty=d.target.y,mx=(sx+tx)/2,my=(sy+ty)/2,dx=tx-sx,dy=ty-sy,b=d.t==='n'?0:((d.target.index%7)-3)*.05;return 'M'+sx+','+sy+'Q'+(mx-dy*b)+','+(my+dx*b)+' '+tx+','+ty});node.attr('transform',function(d){return 'translate('+d.x+','+d.y+')'})}
   sim.on('tick',render);render();
@@ -152,9 +152,9 @@
   /* first view: the web grows out of Callie and Kyle, then settles to fit */
   node.filter(function(d){return !d.hub}).attr('opacity',0);link.attr('opacity',0);
   var started=false;
-  new IntersectionObserver(function(es){if(!es[0].isIntersecting||started)return;started=true;
+  new IntersectionObserver(function(es){if(!es[0].isIntersecting||started||es[0].intersectionRect.height<Math.min(innerHeight*.3,es[0].boundingClientRect.height*.3))return;started=true;
     node.filter(function(d){return !d.hub}).each(function(d){var h={x:cx,y:cy};d3.select(this).attr('transform','translate('+h.x+','+h.y+') scale(.2)')})
       .transition().delay(function(d,i){return 300+i*4}).duration(900).ease(d3.easeCubicOut).attr('opacity',1).attr('transform',function(d){return 'translate('+d.x+','+d.y+')'});
     link.transition().delay(function(d,i){return 300+i*4}).duration(900).attr('opacity',1);
-    fitTo(visible(),1800)},{threshold:.3}).observe(host);
+    fitTo(visible(),1800)},{threshold:[0,.05,.1,.15,.2,.25,.3,.4,.5]}).observe(host);
 })();
