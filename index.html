@@ -610,8 +610,10 @@ function active(){for(var i=0;i<P.length;i++){var r=P[i].p.getBoundingClientRect
 function move(o,dx,smooth){window.scrollBy({top:dx*ratio(o),behavior:smooth?'smooth':'auto'})}
 addEventListener('wheel',function(e){if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)||e.ctrlKey)return;var o=active();if(!o)return;e.preventDefault();move(o,e.deltaX)},{passive:false});
 P.forEach(function(o){var st=o.p.firstElementChild,x0,y0,on=false;
- st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;on=null},{passive:true});
- st.addEventListener('touchmove',function(e){var dx=x0-e.touches[0].clientX,dy=y0-e.touches[0].clientY;if(on===null&&(Math.abs(dx)>8||Math.abs(dy)>8))on=Math.abs(dx)>Math.abs(dy);if(on){e.preventDefault();move(o,dx);x0=e.touches[0].clientX}},{passive:false});
+ var sx,sy0,lt,lxp,vel,raf;function stopI(){if(raf){cancelAnimationFrame(raf);raf=0}}
+ st.addEventListener('touchstart',function(e){stopI();x0=sx=lxp=e.touches[0].clientX;y0=e.touches[0].clientY;sy0=scrollY;lt=performance.now();vel=0;on=null},{passive:true});
+ st.addEventListener('touchmove',function(e){var x=e.touches[0].clientX,dx=sx-x,dy=y0-e.touches[0].clientY;if(on===null&&(Math.abs(dx)>6||Math.abs(dy)>6)){on=Math.abs(dx)>Math.abs(dy);sx=x;sy0=scrollY;dx=0}if(!on)return;e.preventDefault();var now=performance.now(),dt=Math.max(1,now-lt);vel=.8*((lxp-x)/dt)+.2*vel;lxp=x;lt=now;window.scrollTo(0,sy0+dx*ratio(o))},{passive:false});
+ st.addEventListener('touchend',function(){if(!on)return;on=false;if(performance.now()-lt>80)vel=0;var v=vel*ratio(o),last=performance.now();(function step(t){var d=t-last;last=t;v*=Math.pow(.94,d/16.7);if(Math.abs(v)<.02){raf=0;return}window.scrollBy(0,v*d);raf=requestAnimationFrame(step)})(last+16.7)},{passive:true});
  var nav=document.createElement('div');nav.className='swnav';nav.innerHTML='<button type="button" aria-label="Previous">&larr;</button><button type="button" aria-label="Next">&rarr;</button>';st.appendChild(nav);
  nav.children[0].onclick=function(){move(o,-innerWidth*.6,true)};nav.children[1].onclick=function(){move(o,innerWidth*.6,true)}});
 addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;var o=active();if(!o)return;e.preventDefault();move(o,(e.key==='ArrowRight'?1:-1)*innerWidth*.6,true)});
